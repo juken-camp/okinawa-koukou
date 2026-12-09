@@ -1849,6 +1849,7 @@ function currentSchoolLinks(s){
 function drawDept(view, sc, i){
   const d=sc.depts[i], y=dataOf(d), tk=TOKU[d.id]||[null,null,null,null];
   const [cap, tokuPct, waku, weight] = tk;
+  const externalCap = ADM[d.id]?.basic?.externalRecruitmentCapacity;
   const panel=view.querySelector("#deptPanel");
   const isDummy = !!y.dummy;
   let secNo=0;
@@ -1878,8 +1879,8 @@ function drawDept(view, sc, i){
     ${secH("募集と選抜のしくみ","令和9年度・県公式資料より")}
     <div class="sec-b">
       <div class="stats4">
-        <div class="st"><span>募集定員</span><b>${num(cap)}</b><small> 人</small></div>
-        <div class="st"><span>特色選抜の割合（特別枠含む）</span><b>${num(tokuPct)}</b><small> %以内（定員に対して）</small></div>
+        <div class="st"><span>${externalCap!=null?"入学定員":"募集定員"}</span><b>${num(cap)}</b><small> 人${externalCap!=null?`（外部募集 ${externalCap}人予定）`:""}</small></div>
+        <div class="st"><span>特色選抜の割合（特別枠含む）</span><b>${num(tokuPct)}</b><small>${externalCap!=null?" %（県一覧の表記・外部募集基準は下記）":" %以内（定員に対して）"}</small></div>
         <div class="st"><span>特別枠</span><span class="txt">${waku==null?"—":esc(WAKU_TXT[waku])}</span></div>
         <div class="st"><span>一般選抜の比重</span><b style="font-size:19px">${weight?esc(weight):"—"}</b><small>（調査書：学力検査等）</small></div>
       </div>
@@ -1894,7 +1895,7 @@ function drawDept(view, sc, i){
       ${tokuPct!=null&&cap!=null?`
       <div class="qbar">
         <div class="qtrack"><div class="qfill" data-w="${tokuPct}%"></div></div>
-        <p class="qlab">特色選抜は特別枠を含め<b>${tokuPct}%以内</b>です。定員×割合の計算上の目安は${Math.floor(cap*tokuPct/100)}人ですが、実際の募集人員は学校の令和9年度要項で確認してください。内部進学者のいる併設型中高一貫校では、掲載定員と外部募集人数が異なります。</p>
+        <p class="qlab">${externalCap!=null?`高校からの外部募集は<b>${externalCap}人予定（変動あり）</b>。特色選抜は外部募集の40%程度（±5%）＋特別枠5%以内。`:`特色選抜は特別枠を含め<b>${tokuPct}%以内</b>です。定員×割合の計算上の目安は${Math.floor(cap*tokuPct/100)}人ですが、実際の募集人員は学校の令和9年度要項で確認してください。内部進学者のいる併設型中高一貫校では、掲載定員と外部募集人数が異なります。`}</p>
       </div>`:""}
       <p class="note">○・◎はWeb出願の特別枠欄へのチェックの要否を示します。特別枠の要件・検査・配点は各校の最新要項で確認してください。</p>
       <p class="note">出典：<a href="https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/041/122/09hijyu4.pdf" target="_blank" rel="noopener">${esc(TOKU_SRC)}</a></p>${currentSchoolLinks(d)}
