@@ -4040,7 +4040,7 @@ window.addEventListener("hashchange", route);
 
 /* ---------- HOME ---------- */
 function renderHome(view){
-  document.title = "沖縄県立高校入試 学校別データブック｜59校の定員・倍率・合格基準・追跡調査";
+  document.title = "沖縄県立高校入試 学校別データブック｜偏差値・内申点・合格基準・倍率";
   view.innerHTML = `
   <section class="cover">
     <div class="cover-edition">
@@ -4764,7 +4764,7 @@ function setupSchoolRoute(view,sc){
 
 function renderSchool(view, sc, deptIdx){
   deptIdx = Math.min(Math.max(0, deptIdx), sc.depts.length-1); /* 範囲外の学科番号URLでもタブ表示とパネルを一致させる */
-  document.title = `${sc.name}高校の入試データ｜沖縄県立高校入試 学校別データブック`;
+  document.title = `${sc.name}高校｜偏差値・内申点・合格基準・倍率｜学校別データブック`;
   const c=sc.credit;
   const licenseWarn = !!c && (/未確認|許諾/.test((c.rights||"")+(c.note||"")) || ["久米島","宮古総合実業"].includes(sc.name));
   const memoTexts=[...new Set(sc.depts.map(d=>SCHOOL_MEMO[d.id]).filter(Boolean))];
